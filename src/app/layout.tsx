@@ -34,6 +34,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang={site.language} className={`${sans.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col bg-background text-foreground">
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
+        {site.demoMode ? (
+          <div role="note" className="bg-accent px-4 py-1.5 text-center text-sm font-semibold text-on-accent">
+            Demo data: versions, dates, sizes and contact details on this site are placeholders.
+          </div>
+        ) : null}
         <Header />
         <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
           {children}

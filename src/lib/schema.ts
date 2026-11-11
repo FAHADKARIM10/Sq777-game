@@ -101,18 +101,33 @@ export function videoGameSchema(): JsonLdObject {
   });
 }
 
-/** Download builds: the APK as an installable application. */
-export function softwareApplicationSchema(): JsonLdObject {
+type AppVersionInput = {
+  version: string;
+  releasedAt: string;
+  fileSize: string;
+  minAndroid: string;
+  downloadUrl: string;
+};
+
+/**
+ * Download builds: the APK as an installable application. Defaults to the
+ * latest version from site.config; pass a version (and its page path) for
+ * /download/[version].
+ */
+export function softwareApplicationSchema(v?: AppVersionInput, path = "/download"): JsonLdObject {
+  const minAndroid = v?.minAndroid ?? site.minAndroid;
   return withContext("SoftwareApplication", {
     name: `${site.name} APK`,
-    url: absoluteUrl("/download"),
+    url: absoluteUrl(path),
     image: OG_URL,
     description: site.description,
     applicationCategory: "GameApplication",
-    operatingSystem: site.operatingSystem,
-    softwareVersion: site.currentVersion,
-    fileSize: site.fileSize ?? undefined,
-    dateModified: site.updatedAt,
+    operatingSystem: isTodo(minAndroid) ? site.operatingSystem : `${site.operatingSystem} ${minAndroid}+`,
+    softwareVersion: v?.version ?? site.currentVersion,
+    fileSize: v?.fileSize ?? site.fileSize ?? undefined,
+    datePublished: v?.releasedAt,
+    dateModified: v?.releasedAt ?? site.updatedAt,
+    downloadUrl: v?.downloadUrl,
     author: developerNode(),
     offers: {
       "@type": "Offer",

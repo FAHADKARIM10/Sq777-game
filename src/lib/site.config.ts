@@ -3,15 +3,24 @@
  *
  * Metadata, sitemap, robots, manifest and every JSON-LD block read from here.
  * Do NOT hardcode the domain, game name, version or dates anywhere else.
+ * Version facts are derived from the newest entry in lib/versions.ts.
  *
- * Values marked {{TODO: verify}} are unknown facts about the game. Replace
- * them with verified values before launch. Helpers treat a value that still
- * contains "{{TODO" as missing and leave it out of structured data.
+ * Values marked {{TODO: verify}} are unknown facts about the game. Helpers
+ * treat any value containing "{{TODO" as missing and leave it out of
+ * structured data.
  */
+import { latestVersion } from "@/lib/versions";
 
 const TODO = "{{TODO: verify}}" as const;
 
 export const site = {
+  /**
+   * ⚠ DEMO MODE. While true: every page is noindex, robots.txt blocks all
+   * crawlers, and a "demo data" banner is shown. Set to false only after
+   * versions.ts and the DEMO values below are replaced with real details.
+   */
+  demoMode: true,
+
   /** Canonical origin. No trailing slash. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://sq777.live").replace(/\/+$/, ""),
   name: "Sq777",
@@ -23,14 +32,14 @@ export const site = {
   genre: ["Casino", "Card", "Slots", "Arcade", "Crash", "Fortune Gems", "Dragon Tiger"],
   platforms: ["Android"],
   operatingSystem: "Android",
-  /** Latest APK version string, e.g. "1.2.3". */
-  currentVersion: TODO as string,
-  /** ISO date (YYYY-MM-DD) of the latest content/APK update. */
-  updatedAt: TODO as string,
-  /** Human-readable APK size, e.g. "48 MB". Download builds only. */
-  fileSize: TODO as string | null,
-  /** Minimum Android version, e.g. "5.0". */
-  minAndroid: TODO as string,
+  /** Latest APK version string (from versions.ts). */
+  currentVersion: (latestVersion?.version ?? TODO) as string,
+  /** ISO date (YYYY-MM-DD) of the latest APK release (from versions.ts). */
+  updatedAt: (latestVersion?.releasedAt ?? TODO) as string,
+  /** Human-readable APK size (from versions.ts). */
+  fileSize: (latestVersion?.fileSize ?? TODO) as string | null,
+  /** Minimum Android version (from versions.ts). */
+  minAndroid: (latestVersion?.minAndroid ?? TODO) as string,
   /** Minimum age to play. Real-money gaming: 18+. */
   minAge: 18,
   /** Currency for the free `offers` node in SoftwareApplication JSON-LD. */
@@ -41,14 +50,23 @@ export const site = {
   /** Brand colours used by manifest / viewport / OG images. */
   themeColor: "#0b0f1a",
   backgroundColor: "#0b0f1a",
-  /** Contact address shown on legal pages. */
-  contactEmail: TODO as string,
+  /** DEMO: contact address shown on legal pages. */
+  contactEmail: "contact@sq777.live" as string,
+  /** Legal-page facts. */
+  legal: {
+    /** DEMO: who operates this website. */
+    operatorName: "the sq777.live team",
+    /** DEMO: country whose law governs the Terms. */
+    country: "Pakistan",
+    /** DEMO: ISO date the legal pages were last revised. */
+    updatedAt: "2026-11-01",
+  },
 } as const;
 
 export type Site = typeof site;
 
 /**
- * This is an independent fan/guide site, NOT the developer's official site.
+ * This is an independent guide site, NOT the developer's official site.
  * The publisher is the site itself, named after its domain.
  */
 export const publisher = {

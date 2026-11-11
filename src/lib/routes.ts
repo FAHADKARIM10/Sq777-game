@@ -74,6 +74,17 @@ export function realDate(value: string | null | undefined): string | undefined {
  * here when its page is created. Dynamic routes (guides, blog, versions)
  * are mapped in sitemap.ts from the same data the pages use.
  */
+const contentDate = realDate(site.updatedAt);
+const legalDate = realDate(site.legal.updatedAt);
+
 export const staticRoutes: SitemapEntry[] = [
-  { path: "/", lastModified: realDate(site.updatedAt), changeFrequency: "weekly", priority: 1 },
+  { path: "/", lastModified: contentDate, changeFrequency: "weekly", priority: 1 },
+  { path: "/download", lastModified: contentDate, changeFrequency: "weekly", priority: 0.9 },
+  { path: "/updates", lastModified: contentDate, changeFrequency: "weekly", priority: 0.7 },
+  { path: "/faq", lastModified: contentDate, changeFrequency: "monthly", priority: 0.7 },
+  { path: "/about", lastModified: legalDate, changeFrequency: "yearly", priority: 0.3 },
+  { path: "/contact", lastModified: legalDate, changeFrequency: "yearly", priority: 0.3 },
+  { path: "/privacy-policy", lastModified: legalDate, changeFrequency: "yearly", priority: 0.2 },
+  { path: "/terms", lastModified: legalDate, changeFrequency: "yearly", priority: 0.2 },
+  { path: "/dmca", lastModified: legalDate, changeFrequency: "yearly", priority: 0.2 },
 ];

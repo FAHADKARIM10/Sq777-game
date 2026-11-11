@@ -83,7 +83,8 @@ export function buildMetadata({
       images: [ogImage ?? "/twitter-image"],
       ...(site.twitter ? { site: site.twitter, creator: site.twitter } : {}),
     },
-    robots: noIndex
+    // Demo mode: never let placeholder data get indexed.
+    robots: noIndex || site.demoMode
       ? { index: false, follow: true }
       : {
           index: true,

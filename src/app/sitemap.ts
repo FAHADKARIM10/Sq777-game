@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/seo";
 import { staticRoutes, type SitemapEntry } from "@/lib/routes";
+import { versionSlug, versions } from "@/lib/versions";
 
 function toEntry(e: SitemapEntry): MetadataRoute.Sitemap[number] {
   return {
@@ -13,6 +14,12 @@ function toEntry(e: SitemapEntry): MetadataRoute.Sitemap[number] {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const entries: SitemapEntry[] = [...staticRoutes];
-  return entries.map(toEntry);
+  const versionEntries: SitemapEntry[] = versions.map((v) => ({
+    path: `/download/${versionSlug(v.version)}`,
+    lastModified: v.releasedAt,
+    changeFrequency: "yearly",
+    priority: 0.5,
+  }));
+
+  return [...staticRoutes, ...versionEntries].map(toEntry);
 }

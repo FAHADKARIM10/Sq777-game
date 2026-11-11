@@ -28,7 +28,7 @@ export function Specs({ rows = defaultSpecs, title = "App details" }: { rows?: r
           return (
             <div key={row.label} className="contents">
               <dt className="text-muted">{row.label}</dt>
-              <dd className={pending ? "italic text-muted" : "font-medium"}>{pending ? PENDING : row.value}</dd>
+              <dd className={`min-w-0 [overflow-wrap:anywhere] ${pending ? "italic text-muted" : "font-medium"}`}>{pending ? PENDING : row.value}</dd>
             </div>
           );
         })}
