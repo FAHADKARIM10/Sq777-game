@@ -33,6 +33,8 @@ export const site = {
   minAndroid: TODO as string,
   /** Minimum age to play. Real-money gaming: 18+. */
   minAge: 18,
+  /** Currency for the free `offers` node in SoftwareApplication JSON-LD. */
+  priceCurrency: "PKR",
   locale: "en_US",
   language: "en",
   twitter: null as string | null,
@@ -44,6 +46,18 @@ export const site = {
 } as const;
 
 export type Site = typeof site;
+
+/**
+ * This is an independent fan/guide site, NOT the developer's official site.
+ * The publisher is the site itself, named after its domain.
+ */
+export const publisher = {
+  name: new URL(site.url).host,
+  url: site.url,
+} as const;
+
+/** Homepage <title> (absolute, not templated). */
+export const homeTitle = `${site.name} APK Download for Android – Install Guide & Updates`;
 
 /** True when a config value is still an unfilled placeholder. */
 export function isTodo(value: string | null | undefined): boolean {

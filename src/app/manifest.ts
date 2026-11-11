@@ -1,0 +1,22 @@
+import type { MetadataRoute } from "next";
+import { site } from "@/lib/site.config";
+
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    name: `${site.name} – APK Guide`,
+    short_name: site.name,
+    description: site.description,
+    start_url: "/",
+    scope: "/",
+    display: "standalone",
+    theme_color: site.themeColor,
+    background_color: site.backgroundColor,
+    lang: site.language,
+    icons: [
+      { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/icons/maskable-192.png", sizes: "192x192", type: "image/png", purpose: "maskable" },
+      { src: "/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+    ],
+  };
+}
