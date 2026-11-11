@@ -13,7 +13,8 @@ export function Header() {
         Skip to content
       </a>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
-        <Link href="/" className="flex items-center gap-2 text-lg font-bold" aria-label={`${site.name} home`}>
+        {/* Accessible name = visible text (site.name); monogram is aria-hidden. */}
+        <Link href="/" className="flex items-center gap-2 text-lg font-bold">
           <span
             aria-hidden="true"
             className="grid size-9 place-items-center rounded-lg bg-accent text-sm font-extrabold text-on-accent"

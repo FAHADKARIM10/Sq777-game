@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sq777 — single-game SEO site
 
-## Getting Started
+Independent guide and APK download site for **Sq777**, built with Next.js 16 (App Router, TypeScript strict), Tailwind CSS v4 and file-based MDX. Every route is statically generated at build time; `/updates` uses ISR (`revalidate = 3600`).
 
-First, run the development server:
+> ⚠ **The site ships in demo mode.** Versions, dates, sizes, contact details and one blog post are placeholders. While `demoMode` is `true`, every page is `noindex`, `robots.txt` blocks all crawlers, and a yellow banner is shown. See [Going live](#going-live).
+
+## Setup
+
+Requirements: Node 20.9+ and pnpm 10.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+cp .env.example .env.local   # then edit if needed
+pnpm dev                     # http://localhost:3000
+pnpm build && pnpm start     # production build
+pnpm lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Environment variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Required | Purpose |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | No (defaults to `https://sq777.live`) | Canonical origin, **no trailing slash**. Used for canonicals, sitemap, robots, OG URLs and JSON-LD. Set it to the preview URL on staging deployments. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where things live
 
-## Learn More
+| Path | What it is |
+|---|---|
+| `src/lib/site.config.ts` | **Single source of truth**: name, description, developer, genres, demo switch, legal details. Nothing else hardcodes the domain, title or version. |
+| `src/lib/versions.ts` | APK version archive (newest first). Drives `/download`, `/download/[version]`, `/updates`, the sitemap and SoftwareApplication JSON-LD. |
+| `src/lib/faqs.ts` | FAQ data shared by the visible accordions and FAQPage JSON-LD. |
+| `src/content/guides/*.mdx`, `src/content/blog/*.mdx` | Guides and blog posts. |
+| `src/lib/seo.ts` | `buildMetadata()`: every page calls it. |
+| `src/lib/schema.ts` | JSON-LD builders. Never emits ratings, reviews or download counts. |
+| `src/lib/routes.ts` | Route graph (nav, breadcrumbs, related links) and static sitemap entries. |
 
-To learn more about Next.js, take a look at the following resources:
+## Add a guide or blog post
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Create `src/content/guides/<slug>.mdx` (or `src/content/blog/<slug>.mdx`). The filename **is** the slug.
+2. Start it with frontmatter:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```yaml
+   ---
+   title: How to Do Something in Sq777          # max 70 chars
+   description: One or two sentences, max 160 characters.
+   slug: how-to-do-something                    # kebab-case, must match filename
+   publishedAt: "2026-12-01"                    # YYYY-MM-DD
+   updatedAt: "2026-12-01"                      # YYYY-MM-DD, not before publishedAt
+   keywords:
+     - first keyword
+     - second keyword
+   draft: false                                 # optional; true = hidden everywhere
+   ---
+   ```
 
-## Deploy on Vercel
+3. Write the body in Markdown. Use `##` and `###` headings (they become the table of contents). Internal links like `[download page](/download)` become client-side links automatically. To flag an unverified fact, wrap it in `<Todo>what to check</Todo>`.
+4. Run `pnpm build`. **Invalid frontmatter fails the build** with a list of every problem.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The new post automatically appears in its hub page, the sitemap, related links on sibling posts, and gets its own OG image at `/<collection>/<slug>/opengraph-image`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Add a new APK version
+
+1. Open `src/lib/versions.ts` and add an entry **at the top** of the `versions` array:
+
+   ```ts
+   {
+     version: "1.4.0",
+     releasedAt: "2026-12-15",
+     fileSize: "54 MB",
+     minAndroid: "7.0",
+     sha256: "<64-char hex>", // or null if you have not computed it, never a guess
+     downloadUrl: "https://<your-file-host>/sq777-1.4.0.apk",
+     changes: ["What changed", "Another change"],
+   },
+   ```
+
+2. That's it. The homepage specs, download page, `/download/v1-4-0`, `/updates`, the sitemap and JSON-LD all update from this entry. Optionally write a blog post about the release.
+
+To compute a checksum on Windows: `certutil -hashfile sq777-1.4.0.apk SHA256`.
+
+**Host APKs externally** (e.g. Cloudflare R2, S3, or the developer’s link), not in `public/`. Large binaries bloat every deployment.
+
+## Going live
+
+Before setting `demoMode: false`:
+
+1. Replace every demo entry in `src/lib/versions.ts` with real releases (remove `demo: true`).
+2. In `src/lib/site.config.ts`, replace the `DEMO` values: `contactEmail`, `legal.operatorName`, `legal.country`, `legal.updatedAt`.
+3. Rewrite or delete `src/content/blog/sq777-v1-3-0-whats-new.mdx` (demo post).
+4. Resolve every placeholder: `grep -rn "<Todo" src` must return only the comment in `src/components/Todo.tsx`.
+5. Add real screenshots to `public/images/screenshots/` and list them in `src/app/page.tsx` (`screenshots` array).
+6. Set `demoMode: false`, run `pnpm build`, and follow [SEO.md](./SEO.md).
+
+## Technical notes
+
+- **Cache Components is off** (`next.config.ts`), so `/updates` can use route-level `export const revalidate`.
+- **No client JS of our own** except the 4 KB mobile-menu closer. MDX is compiled on the server at build time. The rest of the shared bundle is the React and Next.js App Router runtime.
+- **Accordions and the mobile menu** use native `<details>`, so content is in the server HTML and works without JavaScript.
+- **No analytics, ads, cookies or tracking.** If you add any, update the Privacy Policy first.
+- Security headers are set in `next.config.ts`. HSTS deliberately omits `includeSubDomains` and `preload`; add them only once every subdomain serves HTTPS.
