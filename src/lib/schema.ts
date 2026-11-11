@@ -96,7 +96,8 @@ export function videoGameSchema(): JsonLdObject {
     applicationCategory: "GameApplication",
     author: developerNode(),
     inLanguage: site.language,
-    typicalAgeRange: `${site.minAge}+`,
+    // schema.org format: "18-" means 18 and older.
+    typicalAgeRange: `${site.minAge}-`,
   });
 }
 
