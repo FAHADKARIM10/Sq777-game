@@ -11,9 +11,9 @@ export const metadata = buildMetadata({
 
 export default function Home() {
   return (
-    <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-4 py-16">
+    <div className="mx-auto w-full max-w-3xl px-4 py-16">
       <h1 className="text-4xl font-bold">{site.name} APK for Android</h1>
       <p className="mt-4 text-muted">{site.tagline}</p>
-    </main>
+    </div>
   );
 }

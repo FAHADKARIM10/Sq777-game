@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { homeTitle, site } from "@/lib/site.config";
@@ -32,7 +34,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang={site.language} className={`${sans.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col bg-background text-foreground">
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
-        {children}
+        <Header />
+        <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );
