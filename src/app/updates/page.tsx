@@ -50,11 +50,15 @@ export default function UpdatesPage() {
                     <time dateTime={v.releasedAt}>{formatDate(v.releasedAt)}</time> · {v.fileSize} · Android{" "}
                     {v.minAndroid}+
                   </p>
-                  <ul className="mt-3 list-disc space-y-1 pl-5 text-muted marker:text-accent">
-                    {v.changes.map((c) => (
-                      <li key={c}>{c}</li>
-                    ))}
-                  </ul>
+                  {v.changes.length ? (
+                    <ul className="mt-3 list-disc space-y-1 pl-5 text-muted marker:text-accent">
+                      {v.changes.map((c) => (
+                        <li key={c}>{c}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="mt-3 text-sm text-muted">Changelog not published yet.</p>
+                  )}
                 </article>
               </li>
             ))}

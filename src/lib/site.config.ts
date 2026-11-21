@@ -28,7 +28,15 @@ export const site = {
   /** 150-160 characters. */
   description:
     "Download the Sq777 APK for Android. Step-by-step install guide, version history, game list (slots, crash, Dragon Tiger, cards) and answers to common problems.",
-  developer: "SQ Games Group",
+  /** Official app name as listed by the developer. */
+  appName: "SQ777 Game",
+  developer: "SQ777 Game",
+  /** App category as listed by the developer. */
+  category: "Gaming / Real Earning App",
+  /** App type as described by the developer. */
+  appType: "Real earning free game for Android and iOS users",
+  /** Country/region the app targets. */
+  region: "Pakistan",
   genre: ["Casino", "Card", "Slots", "Arcade", "Crash", "Fortune Gems", "Dragon Tiger"],
   platforms: ["Android"],
   operatingSystem: "Android",
@@ -75,7 +83,7 @@ export const publisher = {
 } as const;
 
 /** Homepage <title> (absolute, not templated). */
-export const homeTitle = `${site.name} APK Download for Android – Install Guide & Updates`;
+export const homeTitle = `${site.appName} v${site.currentVersion} Download for Android (${site.updatedAt.slice(0, 4)})`;
 
 /** True when a config value is still an unfilled placeholder. */
 export function isTodo(value: string | null | undefined): boolean {

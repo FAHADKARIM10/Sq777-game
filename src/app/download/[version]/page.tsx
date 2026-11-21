@@ -70,11 +70,15 @@ export default async function VersionPage({ params }: PageProps<"/download/[vers
         <div className="min-w-0 space-y-12">
           <section aria-labelledby="changes" className="prose-content">
             <h2 id="changes">What’s new in v{v.version}</h2>
-            <ul>
-              {v.changes.map((c) => (
-                <li key={c}>{c}</li>
-              ))}
-            </ul>
+            {v.changes.length ? (
+              <ul>
+                {v.changes.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+            ) : (
+              <p>The developer has not published a changelog for this version yet.</p>
+            )}
             <p>
               See every release on the <Link href="/updates">updates page</Link>.
             </p>

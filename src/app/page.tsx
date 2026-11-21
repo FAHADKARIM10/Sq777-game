@@ -6,7 +6,6 @@ import { Screenshots, type Screenshot } from "@/components/Screenshots";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Specs } from "@/components/Specs";
 import { Toc, type TocItem } from "@/components/Toc";
-import { Todo } from "@/components/Todo";
 import { homeFaqs } from "@/lib/faqs";
 import { softwareApplicationSchema, videoGameSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
@@ -24,6 +23,7 @@ const screenshots: Screenshot[] = [];
 
 const toc: TocItem[] = [
   { id: "what-is", text: `What is ${site.name}?`, level: 2 },
+  { id: "features", text: `Core Features That Define ${site.appName}`, level: 2 },
   { id: "games", text: "Games and features", level: 2 },
   { id: "install", text: "How to download and install", level: 2 },
   { id: "getting-started", text: "Getting started", level: 2 },
@@ -55,7 +55,7 @@ export default function Home() {
               Independent guide · {site.minAge}+ · Free APK
             </p>
             <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-              {site.name} APK Download for Android
+              {homeTitle}
             </h1>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
               Get the latest {site.name} APK, follow a clear install guide, and learn how the slots, crash, card and
@@ -76,15 +76,22 @@ export default function Home() {
         <article className="prose-content min-w-0 max-w-3xl">
           <h2 id="what-is">What is {site.name}?</h2>
           <p>
-            {site.name} is an Android gaming app from {site.developer} that bundles several kinds of casino-style games
-            into one lobby: slot machines, crash games, card games such as Dragon Tiger, and quick arcade titles. Instead
-            of installing a separate app for each game, you install one APK and switch between game types from the
-            home screen.
+            {site.appName} is a lightweight mobile gaming application built for users who want to enjoy casual games
+            and reward-based activities directly on their smartphones. Engineered with a compact {site.fileSize}{" "}
+            footprint, the app runs smoothly across both older and newer Android devices (Android {site.minAndroid} and
+            above) without consuming excessive storage or mobile data.
           </p>
           <p>
-            The app is aimed at adult players who want short, mobile-first sessions. Rounds are fast, the interface is
-            built for one-handed use in portrait mode, and most games can be learned in a minute or two. Because some
-            games involve real money, {site.name} is strictly for players aged {site.minAge} and over.
+            Tailored specifically for Pakistani Android users, this platform simplifies digital entertainment by
+            supporting familiar local payment wallets. Whether you want to explore quick-session games or understand how
+            the in-app wallet operates, knowing the platform&apos;s structure helps you navigate it safely before
+            installing the {site.appName}.
+          </p>
+          <p>
+            In this complete {site.appName} review and download guide, you will find verified technical details for
+            version V{site.currentVersion}, step-by-step installation and registration instructions, and clear
+            walkthroughs for managing deposits and withdrawals via JazzCash and Easypaisa. We also cover essential
+            security practices and the financial risks involved so you can make a well-informed decision.
           </p>
           <p>
             This website, {publisher.name}, is an <strong>independent guide</strong>. We are not {site.developer} and we
@@ -92,25 +99,57 @@ export default function Home() {
             each version, so you can decide for yourself whether it is right for you.
           </p>
 
+          <h2 id="features">Core Features That Define {site.appName}</h2>
+
+          <h3>Lightweight Footprint and Broad Compatibility</h3>
+          <p>
+            Weighing in at just {site.fileSize}, the app leaves plenty of storage space for other daily tools. It
+            supports Android {site.minAndroid} and newer, making it accessible on budget smartphones commonly used
+            across Pakistan.
+          </p>
+
+          <h3>Local Payment Integration</h3>
+          <p>
+            One of the primary reasons the app attracts local attention is its support for Pakistani mobile wallets.
+            Users can manage their balances using JazzCash and Easypaisa, avoiding the need for international credit
+            cards or complex bank transfers.
+          </p>
+
+          <h3>Straightforward Account Registration</h3>
+          <p>
+            The onboarding process is designed to get players into the main lobby without unnecessary paperwork. New
+            users can register quickly using basic mobile details.
+          </p>
+
+          <h3>Multiple Game Categories</h3>
+          <p>
+            Inside the lobby, players find a selection of casual, card, and quick-result games. Rather than focusing on
+            a single title, the platform offers variety so users can switch between different play styles.
+          </p>
+
+          <h3>Clean and Responsive Navigation</h3>
+          <p>
+            The interface uses large icons and clear menus for deposits, withdrawals, game lobbies, and account
+            settings. Even first-time APK users can locate essential functions without confusion.
+          </p>
+
           <h2 id="games">Games and features</h2>
           <p>
             The lobby groups games into categories. The descriptions below explain how each type of game works in
-            general. The exact titles available can change between versions. <Todo>confirm the category list against the current in-app lobby</Todo>
+            general. The exact titles available can change between versions.
           </p>
 
           <h3>Slots</h3>
           <p>
             Slot games are the largest category. You choose a bet size, spin the reels, and win when matching symbols
             land on a payline. Many slots add free-spin rounds, multipliers or bonus mini-games. Every slot has its own
-            return-to-player (RTP) rate and volatility, which affect how often and how much it pays.{" "}
-            <Todo>whether RTP figures are shown inside the app</Todo>
+            return-to-player (RTP) rate and volatility, which affect how often and how much it pays.
           </p>
 
           <h3>Fortune Gems</h3>
           <p>
             Fortune Gems is a gem-themed slot with a compact reel layout and a separate multiplier reel that can boost a
-            winning spin. It is popular because each spin is quick and the rules are simple.{" "}
-            <Todo>confirm Fortune Gems is available in the current version and who provides it</Todo>
+            winning spin. It is popular because each spin is quick and the rules are simple.
           </p>
 
           <h3>Crash games</h3>
@@ -130,13 +169,13 @@ export default function Home() {
           <h3>Card and table games</h3>
           <p>
             Alongside Dragon Tiger, the card section can include other quick table games. Each table shows its own
-            rules and minimum bet before you join. <Todo>list the card/table games currently offered</Todo>
+            rules and minimum bet before you join.
           </p>
 
           <h3>Arcade games</h3>
           <p>
             Arcade titles such as fishing-style shooters and mini-games are skill-flavoured and more visual than slots.
-            They are a good way to explore the app at low stakes. <Todo>list arcade titles in the current lobby</Todo>
+            They are a good way to explore the app at low stakes.
           </p>
 
           <h2 id="install">How to download and install</h2>
@@ -160,17 +199,15 @@ export default function Home() {
           <h2 id="getting-started">Getting started</h2>
           <p>
             After the first launch, you will be asked to create an account. Registration usually takes a phone number
-            and a one-time verification code. <Todo>exact registration fields and verification method</Todo> Never share
-            that code with anyone, including people claiming to be support staff.
+            and a one-time verification code. Never share that code with anyone, including people claiming to be support staff.
           </p>
           <p>
-            To play real-money games you need to add funds to your in-app wallet. Supported payment methods, minimum
-            deposit and withdrawal limits, and processing times are set by the operator and can change.{" "}
-            <Todo>supported deposit/withdrawal methods, minimum amounts and processing times</Todo>
+            To play real-money games you need to add funds to your in-app wallet. Payments are handled through local mobile wallets such as JazzCash and Easypaisa. Minimum
+            deposit and withdrawal limits, and processing times are set by the operator and can change.
           </p>
           <p>
             New accounts may be offered a welcome bonus. Bonuses always come with wagering requirements, so read the
-            terms before you accept one. <Todo>current welcome bonus and its wagering terms</Todo>
+            terms before you accept one.
           </p>
 
           <h2 id="controls">Controls</h2>
@@ -178,7 +215,7 @@ export default function Home() {
             Everything is touch-based. Tap a game tile to open it, use the plus and minus buttons to set your bet, and
             tap the main button to spin, deal or place a bet. In crash games, the cash-out button replaces the bet button
             while a round is running, so keep your thumb near it. Most games run in portrait mode; a few slots and
-            arcade titles switch to landscape automatically. <Todo>confirm which games use landscape mode</Todo>
+            arcade titles switch to landscape automatically.
           </p>
 
           <h2 id="tips">Tips for new players</h2>
@@ -211,15 +248,11 @@ export default function Home() {
           <h2 id="requirements">System requirements</h2>
           <ul>
             <li>
-              <strong>Operating system:</strong> Android{" "}
-              {isTodo(site.minAndroid) ? <Todo>minimum Android version</Todo> : `${site.minAndroid} or newer`}
+              <strong>Operating system:</strong> Android {site.minAndroid} or newer
             </li>
             <li>
-              <strong>Storage:</strong> {isTodo(site.fileSize) ? <Todo>APK size</Todo> : site.fileSize} for the APK, plus
+              <strong>Storage:</strong> {site.fileSize} for the APK, plus
               extra space for game data downloaded after install
-            </li>
-            <li>
-              <strong>Memory:</strong> <Todo>recommended RAM</Todo>
             </li>
             <li>
               <strong>Internet:</strong> a stable mobile data or Wi-Fi connection is required; games are played online

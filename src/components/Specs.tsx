@@ -1,22 +1,27 @@
 import { isTodo, site } from "@/lib/site.config";
+import { formatDate } from "@/lib/versions";
 
 export type SpecRow = { label: string; value: string | null | undefined };
 
 const PENDING = "To be confirmed";
 
 export const defaultSpecs: SpecRow[] = [
-  { label: "Version", value: site.currentVersion },
-  { label: "Updated", value: site.updatedAt },
-  { label: "File size", value: site.fileSize },
+  { label: "App name", value: site.appName },
+  { label: "Version", value: isTodo(site.currentVersion) ? site.currentVersion : `V${site.currentVersion}` },
+  { label: "APK size", value: site.fileSize },
+  { label: "Android requirement", value: isTodo(site.minAndroid) ? site.minAndroid : `Android ${site.minAndroid} and above` },
   { label: "Developer", value: site.developer },
-  { label: "Platform", value: `${site.platforms.join(", ")}${isTodo(site.minAndroid) ? "" : ` ${site.minAndroid}+`}` },
-  { label: "Genre", value: site.genre.join(", ") },
+  { label: "Category", value: site.category },
+  { label: "App type", value: site.appType },
+  { label: "Last updated", value: isTodo(site.updatedAt) ? site.updatedAt : formatDate(site.updatedAt) },
+  { label: "Country/Region", value: site.region },
+  { label: "Games", value: site.genre.join(", ") },
   { label: "Age rating", value: `${site.minAge}+` },
   { label: "Price", value: "Free to download" },
 ];
 
 /** Spec sheet. Unfilled {{TODO}} values show as "To be confirmed". */
-export function Specs({ rows = defaultSpecs, title = "App details" }: { rows?: readonly SpecRow[]; title?: string }) {
+export function Specs({ rows = defaultSpecs, title = "SQ777 Game APK Technical Overview" }: { rows?: readonly SpecRow[]; title?: string }) {
   return (
     <section aria-labelledby="specs-heading" className="rounded-xl border border-border bg-surface p-5">
       <h2 id="specs-heading" className="text-lg font-bold">
