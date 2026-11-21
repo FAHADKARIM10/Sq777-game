@@ -8,13 +8,34 @@ import { publisher, site } from "@/lib/site.config";
  */
 export const homeFaqs: QA[] = [
   {
-    question: `Is ${site.name} free to download?`,
-    answer: `Yes. The ${site.name} APK is free to download and install. Some games inside the app use real money, so only deposit what you can afford to lose.`,
+    question: `Is ${site.appName} free to download?`,
+    answer: `Yes, downloading and installing the ${site.appName} APK file is completely free. You can explore the interface without paying a download fee, though certain game modes require depositing funds if you choose to participate with real money.`,
   },
   {
-    question: `Is ${site.name} available on the Google Play Store?`,
-    answer: `${site.name} is distributed as an APK file for Android, so you install it directly instead of through the Play Store. Our download page explains each step.`,
+    question: `Is ${site.appName} safe for Android devices?`,
+    answer: `Because it is a third-party APK rather than a Google Play Store app, it carries standard sideloading risks. You can reduce risk by downloading from the official ${site.appName} website, avoiding modified APKs, checking app permissions, and using unique passwords.`,
   },
+  {
+    question: `What is the latest version of ${site.appName}?`,
+    answer: `The latest version is V${site.currentVersion}, which was updated on 20 November 2026 and has an installation file size of ${site.fileSize}.`,
+  },
+  {
+    question: `Does ${site.appName} support withdrawals in Pakistan?`,
+    answer:
+      "Yes, the app supports deposits and withdrawals using JazzCash and Easypaisa. Always check the current minimum withdrawal limits and processing rules inside the app's wallet section before requesting a payout.",
+  },
+  {
+    question: "What Android version is required to run the app?",
+    answer: `${site.appName} requires Android ${site.minAndroid} or higher. Because of its low system requirements and ${site.fileSize} size, it runs smoothly on most budget and mid-range Android smartphones.`,
+  },
+  {
+    question: `Why is the ${site.appName} APK not installing on my phone?`,
+    answer: `Installation usually fails if your browser lacks permission to install unknown apps, if your phone is low on storage space, or if the APK file downloaded incompletely. Enable "Install unknown apps" in your settings and re-download the ${site.fileSize} file if needed.`,
+  },
+];
+
+/** Older general questions, kept on /faq. */
+export const moreFaqs: QA[] = [
   {
     question: `Is ${publisher.name} the official ${site.name} website?`,
     answer: `No. ${publisher.name} is an independent guide and download site. It is not owned by or affiliated with ${site.developer}.`,

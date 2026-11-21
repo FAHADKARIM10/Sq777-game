@@ -2,7 +2,7 @@ import { Faq } from "@/components/Faq";
 import { PageIntro } from "@/components/PageIntro";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { downloadFaqs, generalFaqs, homeFaqs } from "@/lib/faqs";
+import { downloadFaqs, generalFaqs, homeFaqs, moreFaqs } from "@/lib/faqs";
 import { faqSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { site } from "@/lib/site.config";
@@ -16,7 +16,7 @@ export const metadata = buildMetadata({
 });
 
 const groups = [
-  { id: "about", title: "About the app", items: homeFaqs },
+  { id: "about", title: "About the app", items: [...homeFaqs, ...moreFaqs] },
   { id: "install-problems", title: "Download and install problems", items: downloadFaqs },
   { id: "account", title: "Account and safe play", items: generalFaqs },
 ];

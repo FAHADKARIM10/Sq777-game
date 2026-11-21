@@ -15,7 +15,7 @@ export const defaultSpecs: SpecRow[] = [
   { label: "App type", value: site.appType },
   { label: "Last updated", value: isTodo(site.updatedAt) ? site.updatedAt : formatDate(site.updatedAt) },
   { label: "Country/Region", value: site.region },
-  { label: "Games", value: site.genre.join(", ") },
+  { label: "Games", value: site.gamesSummary },
   { label: "Age rating", value: `${site.minAge}+` },
   { label: "Price", value: "Free to download" },
 ];

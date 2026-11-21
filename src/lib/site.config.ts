@@ -37,7 +37,9 @@ export const site = {
   appType: "Real earning free game for Android and iOS users",
   /** Country/region the app targets. */
   region: "Pakistan",
-  genre: ["Casino", "Card", "Slots", "Arcade", "Crash", "Fortune Gems", "Dragon Tiger"],
+  genre: ["Casual", "Card", "Quick-result"],
+  /** Human-readable game list for the spec table. */
+  gamesSummary: "Casual, card and quick-result games",
   platforms: ["Android"],
   operatingSystem: "Android",
   /** Latest APK version string (from versions.ts). */

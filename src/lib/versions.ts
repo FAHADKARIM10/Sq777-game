@@ -3,7 +3,7 @@
  * /updates, the sitemap and SoftwareApplication JSON-LD.
  *
  * v2.0 facts (size, Android requirement, release date) are real, supplied by
- * the site owner on 2026-11-21. The download URL is still a placeholder.
+ * the site owner on 2026-11-21. The download link points to the official SQ777 Game site.
  */
 
 export type Version = {
@@ -24,7 +24,8 @@ export type Version = {
   demo?: boolean;
 };
 
-const DEMO_APK_URL = "https://example.com/sq777-demo.apk";
+/** Official SQ777 Game download page (supplied by the site owner, 2026-11-21). */
+const DOWNLOAD_URL = "https://www.sq777.games";
 
 export const versions: Version[] = [
   {
@@ -33,8 +34,7 @@ export const versions: Version[] = [
     fileSize: "29 MB",
     minAndroid: "5.0",
     sha256: null,
-    // TODO: replace with the real APK download link.
-    downloadUrl: DEMO_APK_URL,
+    downloadUrl: DOWNLOAD_URL,
     // Changelog not provided yet; pages show a fallback message when empty.
     changes: [],
   },
