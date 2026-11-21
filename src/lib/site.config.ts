@@ -27,7 +27,7 @@ export const site = {
   tagline: "Sq777 APK download, install guide and game updates for Android",
   /** 150-160 characters. */
   description:
-    "Download the Sq777 APK for Android. Step-by-step install guide, version history, game list (slots, crash, Dragon Tiger, cards) and answers to common problems.",
+    "Download SQ777 Game V2.0 for Android (29 MB, Android 5.0+). Install guide, JazzCash and Easypaisa deposits and withdrawals, casual and card games, safety tips.",
   /** Official app name as listed by the developer. */
   appName: "SQ777 Game",
   developer: "SQ777 Game",
