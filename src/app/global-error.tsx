@@ -13,8 +13,8 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
           minHeight: "100vh",
           display: "grid",
           placeItems: "center",
-          background: "#0b0f1a",
-          color: "#f4f6fb",
+          background: "#09080e",
+          color: "#f6f3ea",
           fontFamily: "system-ui, sans-serif",
           textAlign: "center",
           padding: 16,
@@ -22,14 +22,14 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
       >
         <main>
           <h1 style={{ fontSize: 32, margin: 0 }}>Something went wrong</h1>
-          <p style={{ color: "#b9c0d4", marginTop: 12 }}>Please try again. If the problem continues, come back later.</p>
+          <p style={{ color: "#aaa4bd", marginTop: 12 }}>Please try again. If the problem continues, come back later.</p>
           <div style={{ marginTop: 24, display: "flex", gap: 12, justifyContent: "center" }}>
             <button
               type="button"
               onClick={() => reset()}
               style={{
-                background: "#f5b301",
-                color: "#0b0f1a",
+                background: "linear-gradient(180deg, #fde8a6, #e3aa3d)",
+                color: "#1a1204",
                 border: 0,
                 borderRadius: 10,
                 padding: "12px 20px",
@@ -41,7 +41,7 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
             </button>
             {/* Plain <a>: full reload is the safest recovery from a root-level error. */}
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- intentional hard navigation */}
-            <a href="/" style={{ color: "#f5b301", padding: "12px 20px" }}>
+            <a href="/" style={{ color: "#f6d27a", padding: "12px 20px" }}>
               Go to homepage
             </a>
           </div>

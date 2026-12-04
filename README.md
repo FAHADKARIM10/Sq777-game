@@ -2,7 +2,7 @@
 
 Independent guide and APK download site for **Sq777**, built with Next.js 16 (App Router, TypeScript strict), Tailwind CSS v4 and file-based MDX. Every route is statically generated at build time; `/updates` uses ISR (`revalidate = 3600`).
 
-> ⚠ **The site ships in demo mode.** Versions, dates, sizes, contact details and one blog post are placeholders. While `demoMode` is `true`, every page is `noindex`, `robots.txt` blocks all crawlers, and a yellow banner is shown. See [Going live](#going-live).
+> **The site is live.** `demoMode` is `false`, so pages are indexable and `robots.txt` allows crawlers. Setting `demoMode` back to `true` makes every page `noindex` and blocks all crawlers in `robots.txt`.
 
 ## Setup
 

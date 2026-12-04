@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PageIntro } from "@/components/PageIntro";
 import { RelatedLinks } from "@/components/RelatedLinks";
+import { Icon } from "@/components/ui/Icon";
 import { buildMetadata } from "@/lib/seo";
 import { site } from "@/lib/site.config";
 import { formatDate, isLatest, versionSlug, versions } from "@/lib/versions";
@@ -24,47 +25,78 @@ export default function UpdatesPage() {
         title={`${site.name} Updates & Changelog`}
         lead="All releases, newest first. Tap a version to see its file details and download it."
       />
-      <div className="mx-auto max-w-3xl px-4 py-12">
-        {versions.length === 0 ? (
-          <p className="text-muted">No releases have been published yet.</p>
-        ) : (
-          <ol className="relative space-y-10 border-l border-border pl-6">
-            {versions.map((v) => (
-              <li key={v.version} className="relative">
-                <span
-                  aria-hidden="true"
-                  className={`absolute -left-[31px] top-1.5 size-3 rounded-full ring-4 ring-background ${isLatest(v) ? "bg-accent" : "bg-border"}`}
-                />
-                <article aria-labelledby={`v-${versionSlug(v.version)}`}>
-                  <h2 id={`v-${versionSlug(v.version)}`} className="text-xl font-bold">
-                    <Link href={`/download/${versionSlug(v.version)}`} className="hover:text-accent hover:underline">
-                      Version {v.version}
-                    </Link>
-                    {isLatest(v) ? (
-                      <span className="ml-2 rounded bg-accent/15 px-1.5 py-0.5 align-middle text-xs font-semibold text-accent">
-                        Latest
-                      </span>
-                    ) : null}
-                  </h2>
-                  <p className="mt-1 text-sm text-muted">
-                    <time dateTime={v.releasedAt}>{formatDate(v.releasedAt)}</time> · {v.fileSize} · Android{" "}
-                    {v.minAndroid}+
-                  </p>
-                  {v.changes.length ? (
-                    <ul className="mt-3 list-disc space-y-1 pl-5 text-muted marker:text-accent">
-                      {v.changes.map((c) => (
-                        <li key={c}>{c}</li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="mt-3 text-sm text-muted">Changelog not published yet.</p>
-                  )}
-                </article>
-              </li>
-            ))}
-          </ol>
-        )}
-        <RelatedLinks path={PATH} />
+      <div className="shell py-14">
+        <div className="max-w-3xl">
+          {versions.length === 0 ? (
+            <p className="card p-6 text-muted">No releases have been published yet.</p>
+          ) : (
+            <ol className="relative space-y-8 pl-10 before:absolute before:bottom-4 before:left-[0.6875rem] before:top-4 before:w-px before:bg-linear-to-b before:from-gold-400/60 before:via-border-strong before:to-transparent">
+              {versions.map((v) => {
+                const latest = isLatest(v);
+                return (
+                  <li key={v.version} className="reveal relative">
+                    <span
+                      aria-hidden="true"
+                      className={`absolute -left-10 top-6 grid size-6 place-items-center rounded-full ring-4 ring-background ${
+                        latest
+                          ? "bg-linear-to-b from-gold-200 to-gold-500 shadow-[0_0_18px_rgb(238_188_79/0.6)]"
+                          : "bg-surface-3 shadow-[inset_0_0_0_1px_var(--color-border-strong)]"
+                      }`}
+                    >
+                      <span className={`size-2 rounded-full ${latest ? "bg-on-accent" : "bg-subtle"}`} />
+                    </span>
+                    <article
+                      aria-labelledby={`v-${versionSlug(v.version)}`}
+                      className={`p-5 sm:p-6 ${latest ? "card-gold rounded-[1.25rem]" : "card"}`}
+                    >
+                      <div className="flex flex-wrap items-center gap-3">
+                        <h2
+                          id={`v-${versionSlug(v.version)}`}
+                          className="font-display text-xl font-semibold tracking-tight"
+                        >
+                          <Link
+                            href={`/download/${versionSlug(v.version)}`}
+                            className="transition-colors hover:text-gold-200 hover:underline"
+                          >
+                            Version {v.version}
+                          </Link>
+                        </h2>
+                        {latest ? (
+                          <span className="chip chip-gold">
+                            <span aria-hidden="true" className="live-dot size-1.5!" />
+                            Latest
+                          </span>
+                        ) : null}
+                      </div>
+                      <ul className="mt-4 flex flex-wrap gap-2 text-sm" aria-label="Release details">
+                        <li className="chip">
+                          <Icon name="calendar" size={14} className="text-gold-300" />
+                          <time dateTime={v.releasedAt}>{formatDate(v.releasedAt)}</time>
+                        </li>
+                        <li className="chip">{v.fileSize}</li>
+                        <li className="chip">Android {v.minAndroid}+</li>
+                      </ul>
+                      {v.changes.length ? (
+                        <div className="prose-content mt-5 text-[0.975rem]">
+                          <ul>
+                            {v.changes.map((c) => (
+                              <li key={c}>{c}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ) : (
+                        <p className="mt-5 border-t border-white/6 pt-4 text-sm text-muted">
+                          Changelog not published yet.
+                        </p>
+                      )}
+                    </article>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
+          <RelatedLinks path={PATH} />
+        </div>
       </div>
     </>
   );

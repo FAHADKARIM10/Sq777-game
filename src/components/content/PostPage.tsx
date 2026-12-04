@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { Mdx } from "@/components/content/Mdx";
+import { CtaPanel } from "@/components/CtaPanel";
 import { DownloadButton } from "@/components/DownloadButton";
+import { Icon } from "@/components/ui/Icon";
 import { PageIntro } from "@/components/PageIntro";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -66,22 +68,28 @@ export function PostPage({ collection, slug }: { collection: Collection; slug: s
         title={post.title}
         lead={post.description}
       >
-        <p className="mt-4 text-sm text-muted">
-          <time dateTime={post.publishedAt}>Published {formatDate(post.publishedAt)}</time>
+        <ul className="mt-6 flex flex-wrap items-center gap-2 text-sm" aria-label="Article details">
+          <li className="chip">
+            <Icon name="calendar" size={14} className="text-gold-300" />
+            <time dateTime={post.publishedAt}>Published {formatDate(post.publishedAt)}</time>
+          </li>
           {post.updatedAt !== post.publishedAt ? (
-            <>
-              {" · "}
+            <li className="chip">
+              <Icon name="refresh" size={14} className="text-gold-300" />
               <time dateTime={post.updatedAt}>Updated {formatDate(post.updatedAt)}</time>
-            </>
+            </li>
           ) : null}
-          {` · ${post.readingMinutes} min read`}
-        </p>
+          <li className="chip">
+            <Icon name="clock" size={14} className="text-gold-300" />
+            {post.readingMinutes} min read
+          </li>
+        </ul>
       </PageIntro>
 
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 lg:grid-cols-[1fr_260px]">
-        {/* Single TOC: above the article on mobile, sticky sidebar on desktop. */}
+      <div className="shell grid gap-10 py-12 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-14">
+        {/* Single TOC: collapsible above the article on mobile, sticky sidebar on desktop. */}
         <aside className="lg:order-last">
-          <div className="lg:sticky lg:top-24">
+          <div className="lg:sticky lg:top-28">
             <Toc items={post.headings} />
           </div>
         </aside>
@@ -89,11 +97,14 @@ export function PostPage({ collection, slug }: { collection: Collection; slug: s
           <article className="prose-content">
             <Mdx source={post.body} />
           </article>
-          <div className="mt-12 rounded-xl border border-border bg-surface p-6">
-            <p className="font-semibold">Ready to install {site.name}?</p>
-            <p className="mt-1 text-sm text-muted">Get the latest APK and follow the step-by-step guide.</p>
-            <DownloadButton className="mt-4" />
-          </div>
+          <CtaPanel
+            className="mt-14"
+            idPrefix="post-cta"
+            title={<>Ready to install {site.name}?</>}
+            actions={<DownloadButton>Download {site.name} APK</DownloadButton>}
+          >
+            Get the latest APK and follow the step-by-step guide.
+          </CtaPanel>
           <RelatedLinks
             path={post.path}
             heading={`More ${meta.label.toLowerCase()}`}

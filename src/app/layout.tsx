@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Manrope, Unbounded } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -7,9 +7,16 @@ import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { homeTitle, site } from "@/lib/site.config";
 import "./globals.css";
 
-// Single variable font family, self-hosted by next/font (no external <link>).
-const sans = Geist({
-  variable: "--font-sans",
+// Two variable fonts, self-hosted by next/font (no external <link>):
+// Manrope for body/UI text, Unbounded for display headings and the wordmark.
+const sans = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const display = Unbounded({
+  variable: "--font-unbounded",
   subsets: ["latin"],
   display: "swap",
 });
@@ -31,14 +38,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang={site.language} className={`${sans.variable} antialiased`}>
+    // data-scroll-behavior: Next 16 keeps route changes instant while in-page anchors scroll smoothly.
+    <html lang={site.language} data-scroll-behavior="smooth" className={`${sans.variable} ${display.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col bg-background text-foreground">
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
-        {site.demoMode ? (
-          <div role="note" className="bg-accent px-4 py-1.5 text-center text-sm font-semibold text-on-accent">
-            Demo data: versions, dates, sizes and contact details on this site are placeholders.
-          </div>
-        ) : null}
         <Header />
         <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
           {children}

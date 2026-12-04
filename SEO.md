@@ -4,9 +4,9 @@ Run through this after every production deploy that changes routes, metadata or 
 
 ## 0. Before the first launch
 
-- [ ] All demo data replaced (see "Going live" in [README.md](./README.md)).
+- [x] All demo data replaced (see "Going live" in [README.md](./README.md)).
 - [ ] `grep -rn "<Todo" src` returns nothing except `src/components/Todo.tsx`.
-- [ ] `demoMode: false` in `src/lib/site.config.ts`.
+- [x] `demoMode: false` in `src/lib/site.config.ts`.
 - [ ] `NEXT_PUBLIC_SITE_URL` set to the production origin (`https://sq777.live`, no trailing slash) in the hosting provider’s environment variables.
 - [ ] `www.` and `http://` variants redirect (301) to the canonical `https://sq777.live`. Configure this at the host/DNS level.
 

@@ -15,11 +15,10 @@ const TODO = "{{TODO: verify}}" as const;
 
 export const site = {
   /**
-   * ⚠ DEMO MODE. While true: every page is noindex, robots.txt blocks all
-   * crawlers, and a "demo data" banner is shown. Set to false only after
-   * versions.ts and the DEMO values below are replaced with real details.
+   * Demo mode. While true: every page is noindex and robots.txt blocks all
+   * crawlers. False = live site, indexable by search engines.
    */
-  demoMode: true,
+  demoMode: false,
 
   /** Canonical origin. No trailing slash. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://sq777.live").replace(/\/+$/, ""),
@@ -58,17 +57,17 @@ export const site = {
   language: "en",
   twitter: null as string | null,
   /** Brand colours used by manifest / viewport / OG images. */
-  themeColor: "#0b0f1a",
-  backgroundColor: "#0b0f1a",
-  /** DEMO: contact address shown on legal pages. */
+  themeColor: "#09080e",
+  backgroundColor: "#09080e",
+  /** contact address shown on legal pages. */
   contactEmail: "contact@sq777.live" as string,
   /** Legal-page facts. */
   legal: {
-    /** DEMO: who operates this website. */
+    /** who operates this website. */
     operatorName: "the sq777.live team",
-    /** DEMO: country whose law governs the Terms. */
+    /** country whose law governs the Terms. */
     country: "Pakistan",
-    /** DEMO: ISO date the legal pages were last revised. */
+    /** ISO date the legal pages were last revised. */
     updatedAt: "2026-11-01",
   },
 } as const;

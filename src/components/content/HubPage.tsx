@@ -9,11 +9,9 @@ export function HubPage({ collection, lead }: { collection: Collection; lead: st
   return (
     <>
       <PageIntro crumbs={[{ name: meta.label, path: meta.basePath }]} title={`${site.name} ${meta.label}`} lead={lead} />
-      <div className="mx-auto max-w-6xl px-4 py-12">
+      <div className="shell py-12">
         <PostList posts={getPosts(collection)} empty="Nothing published here yet. Check back soon." />
-        <div className="max-w-3xl">
-          <RelatedLinks path={meta.basePath} />
-        </div>
+        <RelatedLinks path={meta.basePath} columns={3} />
       </div>
     </>
   );

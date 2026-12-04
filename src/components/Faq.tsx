@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqSchema, type QA } from "@/lib/schema";
 
@@ -7,29 +8,56 @@ type Props = {
   /** Emit FAQPage JSON-LD from the same data. Only one FAQ block per page should. */
   schema?: boolean;
   headingId?: string;
+  /** Small label above the title. */
+  eyebrow?: string;
+  /** Intro under the title. When given (or `aside`), the block uses a two-column layout on large screens. */
+  description?: ReactNode;
+  /** Extra content under the intro column (links, help card). */
+  aside?: ReactNode;
 };
 
 /**
  * Accordion on native <details>: answers are always in the server HTML,
- * and it is keyboard operable without JS.
+ * and it is keyboard operable without JS. Height animates where the
+ * browser supports ::details-content; elsewhere it opens instantly.
  */
-export function Faq({ items, title = "Frequently asked questions", schema = true, headingId = "faq" }: Props) {
+export function Faq({
+  items,
+  title = "Frequently asked questions",
+  schema = true,
+  headingId = "faq",
+  eyebrow,
+  description,
+  aside,
+}: Props) {
+  const split = Boolean(description || aside);
   return (
-    <section aria-labelledby={headingId}>
+    <section
+      aria-labelledby={headingId}
+      className={split ? "grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-14" : undefined}
+    >
       {schema ? <JsonLd data={faqSchema(items)} /> : null}
-      <h2 id={headingId} className="text-2xl font-bold">
-        {title}
-      </h2>
-      <div className="mt-4 divide-y divide-border rounded-xl border border-border bg-surface">
-        {items.map((qa) => (
-          <details key={qa.question} className="group">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4 font-semibold [&::-webkit-details-marker]:hidden">
-              <h3 className="text-base">{qa.question}</h3>
-              <span aria-hidden="true" className="text-xl text-accent transition-transform group-open:rotate-45">
-                +
+      <div className={split ? "lg:sticky lg:top-28 lg:self-start" : undefined}>
+        {eyebrow ? <p className="eyebrow mb-3">{eyebrow}</p> : null}
+        <h2 id={headingId} className="font-display text-2xl font-semibold tracking-tight sm:text-[1.75rem]">
+          {title}
+        </h2>
+        {description ? <p className="mt-4 leading-relaxed text-muted">{description}</p> : null}
+        {aside}
+      </div>
+      <div className={`${split ? "" : "mt-6"} space-y-3`}>
+        {items.map((qa, i) => (
+          <details key={qa.question} className="faq-item reveal">
+            <summary>
+              <span aria-hidden="true" className="faq-index">
+                {String(i + 1).padStart(2, "0")}
               </span>
+              <h3 className="text-[0.98rem] font-bold leading-snug text-foreground sm:text-base">{qa.question}</h3>
+              <span aria-hidden="true" className="faq-icon" />
             </summary>
-            <p className="px-4 pb-4 leading-relaxed text-muted">{qa.answer}</p>
+            <div className="faq-answer px-4 pb-5 sm:px-6 sm:pl-[3.4rem]">
+              <p className="border-t border-white/6 pt-4 leading-relaxed text-muted">{qa.answer}</p>
+            </div>
           </details>
         ))}
       </div>

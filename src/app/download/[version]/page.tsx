@@ -6,6 +6,7 @@ import { PageIntro } from "@/components/PageIntro";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Specs } from "@/components/Specs";
+import { Icon } from "@/components/ui/Icon";
 import { softwareApplicationSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { site } from "@/lib/site.config";
@@ -51,23 +52,35 @@ export default async function VersionPage({ params }: PageProps<"/download/[vers
         lead={`Released ${formatDate(v.releasedAt)}. ${latest ? "This is the latest version." : "This is an older version."}`}
       >
         {!latest && latestVersion ? (
-          <p className="mt-4 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-sm">
-            A newer version is available:{" "}
-            <Link href="/download" className="font-semibold text-accent underline">
-              download v{latestVersion.version}
-            </Link>
-            .
+          <p className="mt-6 flex max-w-2xl items-center gap-3 rounded-2xl border border-gold-400/40 bg-gold-400/10 px-4 py-3 text-sm">
+            <Icon name="info" size={18} className="shrink-0 text-gold-300" />
+            <span>
+              A newer version is available:{" "}
+              <Link href="/download" className="link-gold font-semibold">
+                download v{latestVersion.version}
+              </Link>
+              .
+            </span>
           </p>
         ) : null}
-        <div className="mt-8">
-          <DownloadButton href={v.downloadUrl} external note={`${v.fileSize} · Android ${v.minAndroid}+`}>
+        <div className="enter enter-d1 mt-9">
+          <DownloadButton
+            href={v.downloadUrl}
+            external
+            note={`${v.fileSize} · Android ${v.minAndroid}+`}
+            className="w-full sm:w-auto"
+          >
             Download v{v.version}
           </DownloadButton>
         </div>
+        <p className="enter enter-d2 mt-5 flex items-center gap-2 text-sm text-muted">
+          <Icon name="shield" size={16} className="shrink-0 text-emerald" />
+          The button opens the official {site.appName} website ({new URL(v.downloadUrl).host}).
+        </p>
       </PageIntro>
 
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-12 lg:grid-cols-[1fr_340px]">
-        <div className="min-w-0 space-y-12">
+      <div className="shell grid gap-14 py-14 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="min-w-0 space-y-16">
           <section aria-labelledby="changes" className="prose-content">
             <h2 id="changes">What’s new in v{v.version}</h2>
             {v.changes.length ? (
@@ -94,16 +107,16 @@ export default async function VersionPage({ params }: PageProps<"/download/[vers
             }))}
           />
         </div>
-        <aside className="lg:sticky lg:top-24 lg:self-start">
+        <aside className="lg:sticky lg:top-28 lg:self-start">
           <Specs
             title="File details"
             rows={[
-              { label: "Version", value: v.version },
+              { label: "Version", value: v.version, highlight: true },
               { label: "Released", value: formatDate(v.releasedAt) },
-              { label: "File size", value: v.fileSize },
-              { label: "Requires", value: `Android ${v.minAndroid} or newer` },
+              { label: "File size", value: v.fileSize, highlight: true },
+              { label: "Requires", value: `Android ${v.minAndroid} or newer`, highlight: true },
               { label: "Developer", value: site.developer },
-              { label: "SHA-256", value: v.sha256 ?? "Not published" },
+              { label: "SHA-256", value: v.sha256 ?? "Not published", mono: Boolean(v.sha256) },
             ]}
           />
         </aside>

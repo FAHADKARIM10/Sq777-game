@@ -28,8 +28,8 @@ const components = {
       </a>
     ),
   table: (props: ComponentProps<"table">) => (
-    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Table">
-      <table {...props} />
+    <div className="table-shell not-prose" tabIndex={0} role="region" aria-label="Table">
+      <table {...props} className="data-table min-w-[520px]" />
     </div>
   ),
   Todo,

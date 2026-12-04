@@ -8,10 +8,13 @@ import { OG_SIZE } from "@/lib/seo";
  * Satori supports flexbox only: every multi-child <div> needs display:flex.
  */
 
-const BG = `linear-gradient(135deg, ${site.backgroundColor} 0%, #1b1240 100%)`;
-const ACCENT = "#f5b301";
-const FG = "#f4f6fb";
-const MUTED = "#b9c0d4";
+const BG = `linear-gradient(135deg, ${site.backgroundColor} 0%, #160f2e 60%, #2a1a12 100%)`;
+const ACCENT = "#eebc4f";
+/** Metallic gold for the monogram tile (matches the site's .btn-gold). */
+const GOLD = "linear-gradient(160deg, #fde8a6 0%, #f3c75f 40%, #c88d24 100%)";
+const ON_GOLD = "#1a1204";
+const FG = "#f6f3ea";
+const MUTED = "#aaa4bd";
 
 /** Monogram used by icons: first two letters of the game name. */
 const MONOGRAM = site.name.slice(0, 2).toUpperCase();
@@ -43,9 +46,9 @@ export function renderOgImage({ title, eyebrow, subtitle }: OgInput): ImageRespo
             style={{
               width: 72,
               height: 72,
-              borderRadius: 18,
-              background: ACCENT,
-              color: site.backgroundColor,
+              borderRadius: 36,
+              background: GOLD,
+              color: ON_GOLD,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -98,9 +101,9 @@ export function renderIcon(size: number, { maskable = false } = {}): ImageRespon
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: ACCENT,
+          background: GOLD,
           borderRadius: radius,
-          color: site.backgroundColor,
+          color: ON_GOLD,
           fontSize,
           fontWeight: 700,
           letterSpacing: -1,

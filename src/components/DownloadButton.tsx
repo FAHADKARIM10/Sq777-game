@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Icon } from "@/components/ui/Icon";
 
 type Props = {
   href?: string;
@@ -11,22 +12,19 @@ type Props = {
   className?: string;
 };
 
-const DownloadIcon = () => (
-  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" />
-  </svg>
-);
-
-/** Primary call to action. Server component, zero JS. */
+/** Primary call to action: metallic gold button with icon well. Server component, zero JS. */
 export function DownloadButton({ href = "/download", children = "Download APK", note, external = false, className = "" }: Props) {
-  const cls = `inline-flex min-h-12 items-center gap-3 rounded-xl bg-accent px-6 py-3 text-lg font-bold text-on-accent shadow-lg shadow-accent/20 hover:bg-accent-hover ${className}`;
+  const cls = `btn btn-gold btn-lg ${className}`;
   const inner = (
     <>
-      <DownloadIcon />
-      <span className="flex flex-col leading-tight">
-        <span>{children}</span>
-        {note ? <span className="text-xs font-medium opacity-80">{note}</span> : null}
+      <span className="relative z-2 grid size-11 shrink-0 place-items-center rounded-[0.8rem] bg-[#1a1204]/12 shadow-[inset_0_0_0_1px_rgb(26_18_4/0.14)]">
+        <Icon name="download" size={20} strokeWidth={2.2} className="btn-nudge" />
       </span>
+      <span className="relative z-2 flex flex-col items-start text-left leading-tight">
+        <span>{children}</span>
+        {note ? <span className="mt-0.5 text-xs font-semibold opacity-75">{note}</span> : null}
+      </span>
+      {external ? <Icon name="external" size={16} className="relative z-2 ml-1 opacity-70" /> : null}
     </>
   );
   return external ? (
