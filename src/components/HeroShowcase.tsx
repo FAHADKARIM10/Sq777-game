@@ -1,4 +1,4 @@
-import { BrandMark } from "@/components/ui/BrandMark";
+import Image from "next/image";
 import { Icon, Suit, type SuitName } from "@/components/ui/Icon";
 import { isTodo, site } from "@/lib/site.config";
 import { formatDate } from "@/lib/versions";
@@ -10,7 +10,7 @@ const FLOATERS: { suit: SuitName; cls: string; delay: string; tone: string }[] =
   { suit: "club", cls: "-right-7 bottom-12", delay: "-4.5s", tone: "text-violet" },
 ];
 
-/** Hero emblem card: animated chip, app name and the current version. */
+/** Hero emblem card: the app's logo, app name and the current version. */
 export function HeroShowcase() {
   const version = isTodo(site.currentVersion) ? null : `V${site.currentVersion}`;
   const updated = isTodo(site.updatedAt) ? null : formatDate(site.updatedAt);
@@ -46,7 +46,16 @@ export function HeroShowcase() {
             <circle cx="100" cy="100" r="98" fill="none" stroke="rgba(164,139,255,0.35)" strokeWidth="1" strokeDasharray="30 12 4 12" />
           </svg>
           <div className="absolute inset-8 rounded-full bg-[radial-gradient(closest-side,rgb(238_188_79/0.42),transparent)]" />
-          <BrandMark idPrefix="hero" className="anim-float relative size-28 sm:size-36" />
+          {/* The app's own artwork; "lighten" drops its near-black backdrop into the card. */}
+          <Image
+            src="/images/sq777-game-logo.webp"
+            alt=""
+            width={640}
+            height={640}
+            sizes="(max-width: 640px) 160px, 220px"
+            loading="eager"
+            className="hero-logo anim-float relative size-40 sm:size-[13.75rem]"
+          />
         </div>
 
         <div className="mt-4 text-center">

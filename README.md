@@ -88,7 +88,7 @@ Before setting `demoMode: false`:
 2. In `src/lib/site.config.ts`, replace the `DEMO` values: `contactEmail`, `legal.operatorName`, `legal.country`, `legal.updatedAt`.
 3. Rewrite or delete `src/content/blog/sq777-v1-3-0-whats-new.mdx` (demo post).
 4. Resolve every placeholder: `grep -rn "<Todo" src` must return only the comment in `src/components/Todo.tsx`.
-5. Add real screenshots to `public/images/screenshots/` and list them in `src/app/page.tsx` (`screenshots` array).
+5. Screenshots live in `public/images/screenshots/` (900×1336 WebP) and are listed in `src/app/page.tsx` (`shots`). Rename a file when you replace it: `/images` is cached as immutable.
 6. Set `demoMode: false`, run `pnpm build`, and follow [SEO.md](./SEO.md).
 
 ## Technical notes

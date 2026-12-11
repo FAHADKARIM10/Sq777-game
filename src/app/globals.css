@@ -483,6 +483,106 @@
     animation: pulse-ring 2.4s ease-out infinite;
   }
 
+  /* ── App screenshots ── */
+  .shot-stage {
+    background:
+      radial-gradient(90% 70% at 50% 45%, rgb(68 212 154 / 0.16), transparent 70%),
+      radial-gradient(80% 60% at 50% 100%, rgb(238 188 79 / 0.14), transparent 70%),
+      radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px) 0 0 / 18px 18px;
+  }
+  .shot-glow {
+    position: absolute;
+    inset: 12% -8% -4%;
+    border-radius: 3rem;
+    background: radial-gradient(closest-side, rgb(238 188 79 / 0.3), transparent);
+    filter: blur(22px);
+  }
+  .phone {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0.4rem;
+    border-radius: 2rem;
+    cursor: zoom-in;
+    background: linear-gradient(145deg, #4a4463, #15121f 30%, #0b0a11 65%, #6b5523);
+    box-shadow:
+      0 0 0 1px rgb(246 210 122 / 0.35),
+      0 32px 60px -24px rgb(0 0 0 / 0.95);
+    transition:
+      translate 0.5s var(--ease-premium),
+      box-shadow 0.5s var(--ease-premium);
+  }
+  .phone:hover {
+    translate: 0 -6px;
+    box-shadow:
+      0 0 0 1px rgb(246 210 122 / 0.7),
+      0 40px 70px -24px rgb(0 0 0 / 0.95),
+      0 20px 50px -20px rgb(238 188 79 / 0.4);
+  }
+  .phone:focus-visible {
+    border-radius: 2rem;
+  }
+  .phone-screen {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 1.65rem;
+    background: #161616;
+  }
+  .phone-zoom {
+    position: absolute;
+    right: -0.7rem;
+    bottom: -0.5rem;
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 999px;
+    color: var(--color-on-accent);
+    background: linear-gradient(180deg, #fde8a6, #e3aa3d);
+    box-shadow: 0 6px 16px -4px rgb(0 0 0 / 0.8);
+  }
+  .shot-popover {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: fit-content;
+    height: fit-content;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+  }
+  .shot-popover img {
+    width: min(92vw, 560px, calc(88dvh * 900 / 1336));
+    height: auto;
+    border-radius: 1.5rem;
+    box-shadow:
+      0 0 0 1px rgb(246 210 122 / 0.5),
+      0 40px 90px rgb(0 0 0 / 0.8);
+  }
+  .shot-popover:popover-open {
+    animation: panel-in 0.35s var(--ease-premium) both;
+  }
+  .shot-popover::backdrop {
+    background: rgb(5 4 9 / 0.86);
+    backdrop-filter: blur(8px);
+  }
+  .shot-close {
+    position: absolute;
+    right: -0.7rem;
+    top: -1rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    color: var(--color-foreground);
+    background: rgb(9 8 14 / 0.88);
+    box-shadow: inset 0 0 0 1px rgb(246 210 122 / 0.5);
+    cursor: pointer;
+  }
+
   /* ── Header ── */
   .site-header {
     background-color: rgb(9 8 14 / 0.82);
@@ -572,6 +672,12 @@
   }
   .spin-slow-reverse {
     animation: spin-slow 70s linear infinite reverse;
+  }
+  /* Fade the logo's square dark edges into the card. */
+  .hero-logo {
+    -webkit-mask-image: radial-gradient(closest-side, #000 86%, transparent);
+    mask-image: radial-gradient(closest-side, #000 86%, transparent);
+    mix-blend-mode: lighten;
   }
   .anim-float {
     animation: float 6s ease-in-out infinite;

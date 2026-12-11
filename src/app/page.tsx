@@ -1,11 +1,11 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ScreenshotPair, ScreenshotSpotlight, type AppShot } from "@/components/AppScreenshot";
 import { CtaPanel } from "@/components/CtaPanel";
 import { DownloadButton } from "@/components/DownloadButton";
 import { Faq } from "@/components/Faq";
 import { HeroShowcase } from "@/components/HeroShowcase";
 import { RelatedLinks } from "@/components/RelatedLinks";
-import { Screenshots, type Screenshot } from "@/components/Screenshots";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Specs } from "@/components/Specs";
 import { Toc, type TocItem } from "@/components/Toc";
@@ -32,8 +32,51 @@ export const metadata = buildMetadata({
   path: "/",
 });
 
-/** Add real in-game screenshots to /public/images/screenshots and list them here. */
-const screenshots: Screenshot[] = [];
+/** Real screenshots, captured on the game's mobile site. Files: /public/images/screenshots. */
+const shots = {
+  login: {
+    id: "login",
+    src: "/images/screenshots/sq777-login.webp",
+    alt: `${site.appName} login screen with Register and Login tabs, a +92 phone number field, password login and Google quick login`,
+    kicker: "Login screen",
+    icon: "key",
+    title: "What you see when you sign in",
+  },
+  events: {
+    id: "events",
+    src: "/images/screenshots/sq777-events.webp",
+    alt: `${site.appName} Promo page on the Event tab, showing lucky draw, daily share and weekly sharing banners above the bottom menu`,
+    kicker: "Promo · Event tab",
+    icon: "compass",
+    title: "The menus, as they look on a phone",
+  },
+  deposit: {
+    id: "deposit",
+    src: "/images/screenshots/sq777-first-deposit-reward.webp",
+    alt: `${site.appName} First Deposit Extra Reward pop-up listing bonus ranges for deposits of 300, 1,000, 3,000 and 10,000`,
+    kicker: "First deposit pop-up",
+    icon: "wallet",
+    title: "Read the bonus ranges before you deposit",
+  },
+  missions: {
+    id: "missions",
+    src: "/images/screenshots/sq777-daily-missions.webp",
+    alt: `${site.appName} Mission page with four reward chests, a daily reset timer and invite friends tasks`,
+    kicker: "Mission tab",
+    icon: "target",
+    title: "Daily missions",
+  },
+  vip: {
+    id: "vip",
+    src: "/images/screenshots/sq777-vip-rewards.webp",
+    alt: `${site.appName} VIP page showing VIP 0 progress and the VIP 1 reward list with weekly and monthly salary`,
+    kicker: "VIP tab",
+    icon: "trophy",
+    title: "VIP rewards",
+  },
+} satisfies Record<string, AppShot>;
+
+const shotNote = "Captured on the game's mobile website. The Android app may look slightly different, and offers can change.";
 
 const toc: TocItem[] = [
   { id: "what-is", text: `What is ${site.name}?`, level: 2 },
@@ -411,6 +454,16 @@ export default function Home() {
               <li>Type in your registered mobile number or username along with your password.</li>
               <li>Tap the login button to access the main game dashboard.</li>
             </ol>
+            <ScreenshotSpotlight
+              shot={shots.login}
+              points={[
+                { label: "Register and Login tabs", text: "New players use the left tab. Existing players stay on the right one." },
+                { label: "Pakistani number", text: "The +92 code is already filled in. If the number is empty, the form shows a red error." },
+                { label: "Three ways in", text: "Use your password, a one-time code, or Google quick login." },
+                { label: "Shared phone?", text: "“Remember account password” is ticked here, so untick it." },
+              ]}
+              note={shotNote}
+            />
             <h3>Fixing Common Login Errors</h3>
             <p>
               If you cannot access your account, check your internet connection first, as unstable mobile data often
@@ -468,6 +521,17 @@ export default function Home() {
               ))}
             </ul>
 
+            <ScreenshotSpotlight
+              flip
+              shot={shots.events}
+              points={[
+                { label: "Bottom menu", text: "Home, Promo, Invite, Register and Profile stay one tap away." },
+                { label: "Top tabs", text: "Promo splits into Event, Mission, VIP, Fund and Unclaimed." },
+                { label: "Side filters", text: "Narrow the list of events, open your history, or refresh rewards." },
+              ]}
+              note="The amounts on these banners are the operator's own advertising, not guaranteed payouts."
+            />
+
             <h2 id="payments">Managing Deposits and Withdrawals in Pakistan</h2>
             <p>
               {site.appName} supports local digital wallets, making transactions accessible for Pakistani users.
@@ -509,6 +573,16 @@ export default function Home() {
                 </ol>
               </section>
             </div>
+            <ScreenshotSpotlight
+              shot={shots.deposit}
+              points={[
+                { label: "Deposit 300 or more", text: "Bonus of 18–50" },
+                { label: "Deposit 1,000 or more", text: "Bonus of 40–100" },
+                { label: "Deposit 3,000 or more", text: "Bonus of 80–300" },
+                { label: "Deposit 10,000 or more", text: "Bonus of 280–500" },
+              ]}
+              note="The bonus is a range, so you may only get the lower figure. Check the wagering rules first, and don't deposit more just to reach a higher tier."
+            />
             <h3>Processing Times, Limits, and Debugging Errors</h3>
             <p>
               Exact minimum withdrawal amounts, daily limits, and potential service fees are set by the developer and
@@ -541,6 +615,20 @@ export default function Home() {
               wagering or play-through requirements, meaning you must use the bonus funds in games a certain number of
               times before any associated winnings become eligible for withdrawal.
             </p>
+
+            <ScreenshotPair
+              items={[
+                {
+                  shot: shots.missions,
+                  text: "Tasks earn points that open four chests, at 100, 300, 500 and 700. The three tasks shown all require friends you invite to make a first deposit.",
+                },
+                {
+                  shot: shots.vip,
+                  text: "Reaching VIP 1 takes 300 in deposits and 800 in bets. In return you get 10, plus 2 a week and 3 a month, far less than you have to stake.",
+                },
+              ]}
+              note={shotNote}
+            />
 
             <h2 id="advice">Practical Advice for a Safer Experience</h2>
             <ul className="not-prose mt-7 grid gap-3 sm:grid-cols-2">
@@ -704,7 +792,6 @@ export default function Home() {
 
       {/* ── FAQ + internal links. ── */}
       <div className="shell mt-28 space-y-6">
-        <Screenshots images={screenshots} title={`${site.name} screenshots`} />
         <Faq
           items={homeFaqs}
           title="Frequently Asked Questions"

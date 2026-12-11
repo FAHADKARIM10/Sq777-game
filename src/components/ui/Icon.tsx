@@ -26,6 +26,14 @@ const PATHS = {
   ),
   "chevron-down": <path d="m6 9 6 6 6-6" />,
   "chevron-right": <path d="m9 6 6 6-6 6" />,
+  expand: (
+    <>
+      <path d="M14 4h6v6" />
+      <path d="M20 4l-7 7" />
+      <path d="M10 20H4v-6" />
+      <path d="M4 20l7-7" />
+    </>
+  ),
   check: <path d="m5 12.5 4.5 4.5L19 7" />,
   x: (
     <>
