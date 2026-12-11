@@ -31,8 +31,8 @@ export function Toc({ items, title = "On this page" }: { items: readonly TocItem
           <span className="icon-tile" data-size="sm">
             <Icon name="layers" size={18} />
           </span>
-          <span className="flex-1 font-semibold">{title}</span>
-          <span className="chip">{items.length} sections</span>
+          <span className="flex-1 whitespace-nowrap font-semibold">{title}</span>
+          <span className="chip hidden min-[380px]:inline-flex">{items.length} sections</span>
           <Icon name="chevron-down" size={18} className="text-gold-300 transition-transform duration-300 group-open:rotate-180" />
         </summary>
         <nav aria-label={title} className="px-5 pb-5">

@@ -79,8 +79,8 @@ export function ScreenshotSpotlight({
   return (
     <figure className="not-prose card-gold reveal my-8 overflow-hidden rounded-[1.75rem] sm:my-10">
       <div className={`grid items-center ${flip ? "sm:grid-cols-[minmax(0,1fr)_auto]" : "sm:grid-cols-[auto_minmax(0,1fr)]"}`}>
-        <div className={`shot-stage relative grid h-full place-items-center px-8 py-8 sm:px-9 sm:py-9 ${flip ? "sm:order-last" : ""}`}>
-          <Phone shot={shot} className="w-56 sm:w-52 md:w-60" />
+        <div className={`shot-stage relative grid h-full grid-cols-[minmax(0,1fr)] place-items-center px-8 py-8 sm:px-9 sm:py-9 ${flip ? "sm:order-last" : ""}`}>
+          <Phone shot={shot} className="w-56 max-w-full sm:w-52 md:w-60" />
         </div>
         <figcaption className="p-6 sm:p-7">
           <Heading shot={shot} />
@@ -110,7 +110,7 @@ export function ScreenshotPair({ items, note }: { items: readonly { shot: AppSho
         {items.map(({ shot, text }) => (
           <figure key={shot.id} className="card-gold reveal overflow-hidden rounded-[1.75rem]">
             <div className="shot-stage relative px-8 py-8">
-              <Phone shot={shot} className="w-56" />
+              <Phone shot={shot} className="w-56 max-w-full" />
             </div>
             <figcaption className="p-6">
               <Heading shot={shot} />
