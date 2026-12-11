@@ -21,7 +21,7 @@ export const site = {
   demoMode: false,
 
   /** Canonical origin. No trailing slash. */
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://sq777.live").replace(/\/+$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://sq777.live").replace(/\/+$/, ""),
   name: "Sq777",
   tagline: "Sq777 APK download, install guide and game updates for Android",
   /** 150-160 characters. */
